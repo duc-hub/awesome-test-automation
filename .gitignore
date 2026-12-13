@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+target/
+build/
+.gradle/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+reports/
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Allure / JMeter / k6 output
+allure-results/
+allure-report/
+*.jtl
+jmeter.log
+
+# Secrets and saved sessions: never commit these
+.env
+.env.*
+!.env.example
+.auth/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
