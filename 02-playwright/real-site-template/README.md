@@ -7,6 +7,9 @@ The [examples one level up](../) test a public demo. This template is for **your
 ## Contents
 
 - [Part 1. Common setup](#part-1)
+  - [Step 1. Prerequisites](#step-1)
+  - [Step 2. Create the Playwright project](#step-2)
+  - [Step 3. Protect secrets with .gitignore](#step-3)
 - [Part 2. Set up login (pick one)](#part-2)
   - [Option A. Site without OTP](#option-a)
   - [Option B. Site with OTP](#option-b)
@@ -34,30 +37,76 @@ real-site-template/
 
 ## Part 1. Common setup
 
-**Prerequisites** (one time per PC):
+Do these steps for every test project, with or without OTP.
 
-- [Node.js](https://nodejs.org) LTS. Check with `node -v`.
-- Optional, for [Part 3](#part-3): [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), signed in (`claude --version`), plus **playwright-cli** and its skill, the browser tool Claude uses to explore your site:
+<a id="step-1"></a>
+
+### Step 1. Prerequisites
+
+One time per PC:
+
+- **Node.js** (LTS) installed. Check with `node -v`.
+- **Claude Code** installed and signed in. Check with `claude --version`. (Needed for [Part 3](#part-3) only.)
+- **playwright-cli** (the browser tool Claude uses to explore your site), plus its skill for Claude Code:
 
 ```bash
 npm install -g @playwright/cli@latest
 playwright-cli install --skills
 ```
 
-**Create your project** by copying this folder, then:
+[⬆ Go to top](#top)
+
+<a id="step-2"></a>
+
+### Step 2. Create the Playwright project
+
+Pick one way.
+
+**Option 1: start from an empty project.** Create a project folder and initialise Playwright Test in it:
+
+```bash
+mkdir my-site-tests
+cd my-site-tests
+npm init playwright@latest
+```
+
+Accept the defaults (TypeScript, `tests` folder, install browsers). This creates `package.json`, `playwright.config.ts`, the `tests/` folder and downloads the browsers. Run every later step from this folder.
+
+You can delete the sample `tests/example.spec.ts` that this creates.
+
+Then copy the files you need from this folder as you go through Part 2: [`playwright.config.ts`](./playwright.config.ts), [`.env.example`](./.env.example), [`tests/auth.setup.ts`](./tests/auth.setup.ts), [`tests/00-session.spec.ts`](./tests/00-session.spec.ts) and, for scheduling, [`run-tests.ps1`](./run-tests.ps1).
+
+**Option 2: copy this template.** Everything is already in place:
 
 ```bash
 cd real-site-template
 npm install
 npx playwright install chromium
+```
+
+Either way, create your `.env` from the example and set `BASE_URL` to your site:
+
+```bash
 cp .env.example .env        # Windows: copy .env.example .env
 ```
 
-Open `.env` and set `BASE_URL` to your site.
+[⬆ Go to top](#top)
 
-> ⚠️ `.auth/user.json` can log anyone into your account, and `.env` holds your test password. The included `.gitignore` keeps both out of git. **Never commit them.**
+<a id="step-3"></a>
 
-[⬆ Back to top](#top)
+### Step 3. Protect secrets with .gitignore
+
+Add these lines to `.gitignore` (this template's [`.gitignore`](./.gitignore) already has them):
+
+```
+.auth/
+.env
+reports/
+```
+
+`.auth/user.json` can log anyone into your account, and `.env` holds your test password (Option A), so neither should ever be committed.
+
+[⬆ Go to top](#top)
 
 ---
 
@@ -75,6 +124,14 @@ Both options end with the same result: a saved login in `.auth/user.json` that e
 ### Option A. Site without OTP
 
 **A1. Store test credentials in `.env`**
+
+If you started from an empty project, install `dotenv` so the config can read `.env` (the template already has it):
+
+```bash
+npm install -D dotenv
+```
+
+Then set these in `.env`:
 
 ```
 LOGIN_MODE=password
@@ -127,7 +184,7 @@ npm run auth        # = npx playwright test --project=setup
 
 After this, every `npx playwright test` signs in again automatically, so the session never goes stale.
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
 
 <a id="option-b"></a>
 
@@ -166,7 +223,7 @@ test('session still valid', async ({ page }) => {
 
 When this test fails, rerun [B1](#option-b).
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
 
 ---
 
@@ -182,7 +239,7 @@ Use playwright-cli with the saved state in .auth/user.json to explore my site, t
 
 Claude opens your site already signed in, explores the pages, and writes spec files into `tests/`. **Review every generated test** like a teammate's code: check that the assertions test real behaviour, and use the locator and flakiness rules in [10-best-practices](../../10-best-practices).
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
 
 ---
 
@@ -209,7 +266,7 @@ npx playwright show-report reports/<folder>
 
 Screenshots are attached to every test, and traces are kept for failed tests (open the trace from the report to replay the failure step by step).
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
 
 ---
 
@@ -250,7 +307,7 @@ Notes:
 - With **Option B**, scheduled runs work only until the saved session expires. When `session still valid` fails, rerun [B1](#option-b).
 - On macOS or Linux, use `cron` instead, or run it in CI on a schedule (see [09-ci-cd](../../09-ci-cd)).
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
 
 ---
 
@@ -267,4 +324,4 @@ Notes:
 | Session check | Setup test + `00-session.spec.ts` | `00-session.spec.ts` |
 | Unattended schedule | Works indefinitely | Works until the session expires |
 
-[⬆ Back to top](#top)
+[⬆ Go to top](#top)
