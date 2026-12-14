@@ -56,8 +56,8 @@ The examples above use a public demo. For a real site that needs a login, use **
 
 | Step | What you get |
 |---|---|
-| Login **without OTP** (Option A) | `auth.setup.ts` signs in from `.env` before every run |
-| Login **with OTP / 2FA** (Option B) | Save the session once with `codegen --save-storage`, reuse it until it expires |
+| **Option A.** Login with password only (fully automated) | `auth.setup.ts` signs in from `.env` before every run |
+| **Option B.** Login with OTP / 2FA (saved session) | Save the session once with `codegen --save-storage`, reuse it until it expires |
 | Session check | `00-session.spec.ts` fails clearly when the saved login expires |
 | 🤖 AI-generated tests | Let **Claude Code** + playwright-cli explore your site and write the tests |
 | Reports | A new timestamped HTML report per run, screenshots + traces |

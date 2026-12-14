@@ -11,8 +11,8 @@ The [examples one level up](../) test a public demo. This template is for **your
   - [Step 2. Create the Playwright project](#step-2)
   - [Step 3. Protect secrets with .gitignore](#step-3)
 - [Part 2. Set up login (pick one)](#part-2)
-  - [Option A. Site without OTP](#option-a)
-  - [Option B. Site with OTP](#option-b)
+  - [Option A. Login with password only (fully automated)](#option-a)
+  - [Option B. Login with OTP / 2FA (saved session)](#option-b)
 - [Part 3. Generate tests with Claude Code](#part-3)
 - [Part 4. Run the tests and view the report](#part-4)
 - [Part 5. Run on a schedule (Windows)](#part-5)
@@ -121,7 +121,7 @@ Both options end with the same result: a saved login in `.auth/user.json` that e
 
 <a id="option-a"></a>
 
-### Option A. Site without OTP
+### Option A. Login with password only (fully automated)
 
 **A1. Store test credentials in `.env`**
 
@@ -188,7 +188,7 @@ After this, every `npx playwright test` signs in again automatically, so the ses
 
 <a id="option-b"></a>
 
-### Option B. Site with OTP
+### Option B. Login with OTP / 2FA (saved session)
 
 **B1. Save your session manually**
 
@@ -315,7 +315,7 @@ Notes:
 
 ## Quick comparison: Option A vs Option B
 
-| | Option A (no OTP) | Option B (OTP) |
+| | Option A (password only) | Option B (OTP / 2FA) |
 |---|---|---|
 | `LOGIN_MODE` | `password` | `otp` |
 | How login is saved | `tests/auth.setup.ts` signs in automatically | You sign in by hand with `codegen` |
