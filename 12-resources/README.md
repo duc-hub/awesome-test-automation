@@ -52,6 +52,7 @@ Hand-picked, high-quality resources for learning and growing in test automation.
 | [The Internet](https://the-internet.herokuapp.com) | Alerts, frames, dynamic content, uploads |
 | [Sauce Demo](https://www.saucedemo.com) | Login and e-commerce flows |
 | [Automation Exercise](https://automationexercise.com) | Full shop + API list |
+| [GoodDeal](https://delta-qa.com/playground/) | Full shop: required size, promo code, accepted and declined test cards ([example tests](https://github.com/delta-qa-com/gooddeal-practice-tests)) |
 | [JSONPlaceholder](https://jsonplaceholder.typicode.com) | Fake REST API |
 | [Restful Booker](https://restful-booker.herokuapp.com) | API with auth and CRUD |
 | [ReqRes](https://reqres.in) | REST API practice |
